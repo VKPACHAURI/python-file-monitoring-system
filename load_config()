@@ -1,0 +1,18 @@
+def load_config():
+    config = configparser.ConfigParser()
+
+    print("Current Directory:", os.getcwd())
+
+    files = config.read("config.ini")
+
+    print("Config Files Loaded:", files)
+
+    folder_path = config.get("SETTINGS", "folder_path")
+
+    print("Folder Path From Config:", folder_path)
+
+    return (
+        folder_path,
+        config.getint("SETTINGS", "scan_interval"),
+        config.get("SETTINGS", "log_file")
+    )
